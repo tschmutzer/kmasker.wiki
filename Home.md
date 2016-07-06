@@ -1,4 +1,4 @@
-Welcome to the kmasker wiki!
+# Welcome to the kmasker wiki!
 
 
 # Dependencies and requirements

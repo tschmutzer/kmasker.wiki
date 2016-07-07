@@ -7,6 +7,6 @@
 # Installation notes
 
 
-# Introcution
+# Introduction
 
 

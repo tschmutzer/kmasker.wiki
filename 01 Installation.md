@@ -17,6 +17,7 @@ g++ -std=c++0x -Wall -O3 -ljellyfish-2.0 -L/path/to/jellyfish/libs -I/path/to/je
 ```
 #### Install Perl Scripts
 Just make sure that the files in the lib directory are in your PERL5LIB path. You can add them with 
-```export PERL5LIB=$PERL5LIB:/path/to/kmasker/lib
+```
+export PERL5LIB=$PERL5LIB:/path/to/kmasker/lib
 ```
 These instructions will be extended in the future!

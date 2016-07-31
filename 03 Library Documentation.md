@@ -144,7 +144,8 @@ sub read_occ { #works for occ
 
       return;   
    }    
-}```
+}
+```
 ##sequence_length
 ###Description
 This will print the length of each sequence in a fasta file into an tab separated file.
@@ -154,6 +155,7 @@ The function expects a filename of a fasta file.
 The function will create a prefix.length file in the path of the fasta file. 
 ###Example
 get_length.pl
+
 ```perl
 #!/usr/bin/env perl
 
@@ -167,8 +169,10 @@ my $fasta;
  or die("Error in command line arguments\n");
 
 sequence_length($fasta);
+
 ```
 ###Code
+
 ```perl
 sub sequence_length {
    my $seqfile = $_[0]; #just the filename of the sequence file
@@ -183,6 +187,7 @@ sub sequence_length {
    close($seqfh);
    close($seql);
 }
+
 ```
 ##occ_length
 ###Description

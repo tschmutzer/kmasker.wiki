@@ -313,7 +313,7 @@ This function will use an occ file to mask a fasta file.
 ###Input
 The function expects a filename of a fasta file, a filename of an occ file and the repeat threshold (repT). 
 ###Output
-The function will create a freakmasked\_RT(Value)\_prefix.fasta file in the path of the fasta file. 
+The function will create a freakmasked\_RT(Value).prefix.fasta file in the path of the fasta file. 
 ###Example
 masker.pl
 
@@ -389,3 +389,10 @@ sub apply_occ{
 
 }
 ```
+###apply\_occ\_reverse
+####Description
+This will do the same operations like apply\_occ, but the output will be reverse. This means instead of masking repetitive regions, non-repetitive regions will be masked. Because of the similarity to apply\_occ no further documentation is provided. 
+####Input
+like apply\_occ
+####Output
+freakmaskedRT(Value)\_reverse.prefix.fasta

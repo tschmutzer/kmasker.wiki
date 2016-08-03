@@ -389,10 +389,23 @@ sub apply_occ{
 
 }
 ```
-###apply\_occ\_reverse
+###apply\_occ\_reverse (untested)
 ####Description
 This will do the same operations like apply\_occ, but the output will be reverse. This means instead of masking repetitive regions, non-repetitive regions will be masked. Because of the similarity to apply\_occ no further documentation is provided. 
 ####Input
 like apply\_occ
 ####Output
 freakmaskedRT(Value)\_reverse.prefix.fasta
+
+##merge_occ (still testing)
+###Description
+This merges two occ files by summing their values.
+###Input
+The first two arguments of the function are the paths of the occ files to merge.
+###Output
+The third argument is the ouput occ file.
+###Example
+merge.pl
+The function is still in development.
+###Code
+The code is still in development.

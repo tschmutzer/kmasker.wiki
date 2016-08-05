@@ -397,7 +397,7 @@ like apply\_occ
 ####Output
 freakmaskedRT(Value)\_reverse.prefix.fasta
 
-##merge_occ (still testing)
+##merge_occ
 ###Description
 This merges two occ files by summing their values.
 ###Input
@@ -405,7 +405,67 @@ The first two arguments of the function are the paths of the occ files to merge.
 ###Output
 The third argument is the ouput occ file.
 ###Example
-merge.pl
-The function is still in development.
+
+```perl
+#!/usr/bin/env perl
+
+use strict;
+use warnings;
+use Getopt::Long;
+use kmasker::occ;
+my $occ1;
+my $occ2;
+my $occout;
+
+ GetOptions ("occ1=s"   => \$occ1,  
+             "occ2=s"  => \$occ2,
+             "occout=s" => \$occout) 
+ or die("Error in command line arguments\n");
+
+merge_occ($occ1, $occ2, $occout);
+```
+
 ###Code
-The code is still in development.
+```perl
+sub merge_occ {
+	my $first_occ = $_[0];
+	my $second_occ = $_[1];
+	my $out_occ = $_[2];
+	my %f_occdata;
+	my %s_occdata;
+	open(my $focc_stream, "<", "${first_occ}") or die "Can not open $first_occ\n";
+	open(my $socc_stream, "<", "${second_occ}") or die "Can not open $second_occ\n";
+	open(my $merged_occ, ">", "${out_occ}");
+	while(read_occ($focc_stream, \%f_occdata)) {
+		read_occ($socc_stream, \%s_occdata);
+		my @focc_values = split /\s+/, $f_occdata{seq};
+		my @socc_values = split /\s+/, $s_occdata{seq};
+		if($f_occdata{header} ne $s_occdata{header}) {
+			print "Warning: Headers in occ and fasta are different! " . $s_occdata{header} . " != " . $f_occdata{header}  . "\n";
+		}
+		if(scalar(@focc_values) != scalar(@socc_values)) {
+			die "Can not merge! The files differ in length.\n " . scalar(@socc_values) . "!=" . scalar(@focc_values) . "\n";
+		}
+		print $merged_occ $f_occdata{header} . "\n";
+		my @out_values;
+		for (my $i = 0; $i < scalar(@focc_values); $i++) {
+			$out_values[$i] = $focc_values[$i] + $socc_values[$i];
+		}
+		my $whitespace = 0;
+		for (my $i = 0; $i < scalar(@out_values); $i++) {
+			if($whitespace) {
+				print $merged_occ " " . $out_values[$i];
+			}
+			else{
+				print $merged_occ $out_values[$i];
+				$whitespace = 1;
+			}
+			if((($i+1) % 25 == 0) && ($i+1 != scalar(@out_values))) {
+				print $merged_occ "\n";
+				$whitespace = 0;
+			}
+		}
+		print $merged_occ "\n";
+	}
+}
+```

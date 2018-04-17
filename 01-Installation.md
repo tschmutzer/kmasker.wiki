@@ -1,7 +1,7 @@
 # Installation
 This instructions will help you to install kmasker including all prerequisites.
 ## Prerequisites
-  To install and use kmasker you will need to following tools and libraries on your system:
+  To install and use kmasker you will need several tools and libraries on your system:
 - git
 - blast
 - jellyfish >= 2.2.6

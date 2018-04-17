@@ -50,14 +50,14 @@ cd ..
 #Compile cmasker using scons. First, change into 'scr' directory
 cd kmasker/src
 # Make sure path libraries are set correct. To do so you can use the listed 
-# 'export' commands. Please modify path corresponding to your installations.
+# 'export' commands. 
+# Please modify path corresponding to your installations.
 # export LD_LIBRARY_PATH=/path/to/jellyfish/2.2.6/lib/:$LD_LIBRARY_PATH
 # export CPATH=/path/to/jellyfish/jellyfish/2.2.6/include/jellyfish-2.2.6/:$CPATH
 # export LIBRARY_PATH=/path/to/jellyfish/2.2.6/lib/:$LIBRARY_PATH
 scons
 cp cmakser ../bin
 cd ..
-
 
 cp ../ea-utils/clipper/fastq-stats bin/
 cp ../gffread/gffread bin/

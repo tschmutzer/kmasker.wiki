@@ -1,35 +1,104 @@
-# Usage
-## Using kmasker.pl: The user interface
-Sorry this is not implemented, yet!
-## Running kmasker steps manual
-**At the moment this is your only option**
-### Generating the index file with Jellyfish
-Kmasker uses Jellyfish for counting kmers. Jellyfish needs to create an index before any other steps can be done. 
-You can create the index out of *Next-Generation-Sequencing-Reads* or a genome file. In the second case you can only detect repetitive elements with the kmers in your genome assembly. For this reason the usage of the underlying reads is recommended.
-Be sure to read the [Jellyfish documentation](http://www.genome.umd.edu/docs/JellyfishUserGuide.pdf) (especially the part about counting kmers).
+# Kmasker
 
-#### Example to run Jellyfish
-```
-jellyfish count -m 21 -s 24G -t 30 -o your_output.jf reads.fasta
-```
-In the example m is the length of the kmers, 24G is the size of Jellyfishs hash and 30 processes will be used. For more information please consult [Jellyfish documentation](http://www.genome.umd.edu/docs/JellyfishUserGuide.pdf).
+Usage of program Kmasker:
+ (version:  0.0.25 rc180419)
 
-### Generating an occ file
-The occ file stores the information about how often the kmer starting at the specific position was counted. For the last k-1 bases just zero is printed.
-To generate an occ file just do the following:
-```
-make_occ your_output.jf your.fasta > your.occ
-```
-Read in [[01 Installation]] about compiling this tool. 
-### Normalizing the occ file
-You can normalize the occ file. This means all values will be divided by your sequencing depth. You can achieve this be running:
-```
-./norm.pl --depth YOURDEPTH --occ your.occ
-``` 
-The output will be oldprefix_normalized.occ.
-### Mask your FASTA file
-Finally you can mask your fasta file (genomic or reads) with the following statement:
-```
-./masker.pl --fasta your.fasta --your.occ --repT 40
-```
-If you normalized your occ file, you have to take the your_normalized.occ file. Every value higher than repT will be replaced by 'X' in the fasta file. The ouput of this script is freakmasked_RT40.oldprefix.fa
+## Description:
+
+Kmasker is a tool for the automatic detection of repetitive sequence regions.
+
+### Modules:
+
+ --build                 construction of new index (requires --indexfiles)
+ 
+ --run                   run k-mer repeat detection and masking (requires --fasta)
+ 
+ --explore               perform downstream analysis with constructed index and detected repeats
+ 
+
+### General options:
+
+ --show_repository       shows complete list of global and private k-mer indices
+ 
+ --show_details          shows details for a requested kindex
+ 
+ --remove_kindex         remove kindex from repository
+ 
+ --expert_setting        submit individual parameter to Kmasker (e.g. on memory usage for index construction)
+
+
+### Installation & Requirements:
+
+See our Wiki for details on how to install Kmasker. There, you find our list of requirements of external tools. 
+Please make sure, that these are in your PATH environemnt. If not please specify them in the 'kmasker.config' file.
+
+Kmasker uses in interal repository for reuse of kindex structures. The data (calculated kindex) will be stored either in lokal ('private') or in the global directory. The path to the global directory has to be set in the kmasker.config file after installation.
+
+
+## Commands:
+
+### Quick command overview:
+Kmasker --help
+
+Kmasker --build --seq sequence.fastq --gs 135 --in At1 --cn arabidopsis
+
+Kmasker --run --fasta query.fasta --kindex At1
+
+Kmasker --explore --hexplot --multi_kindex At1 Hv1
+
+Kmasker --show_repository
+
+Kmasker --show_details At1
+
+
+### [BUILD]:
+
+The build module is used to construct a k-mer index structure. It has its own help section (type '--help'). 
+One either can provide parameters using the command line or use the option '--config' to provide a config file with detailed meta data. If parameters are defined twice, the config file will overwrite parameters given at the command line.
+
+### [RUN]:
+
+The run module starts the core process of Kmasker. There are two general options. 1.) Analyse input with SINGLE k-mer index structures and 2) perform a comparative analysis using MULTIPLE (2) k-mer index structures.
+
+#### SINGLE
+
+Kmasker --run --fasta query.fasta --kindex At1
+
+#### MULTIPLE
+
+Kmasker --run --fasta query.fasta --multi_kindex At1 Hv1
+
+### [EXPLORE]:
+
+The explore module provides additional functionality for downstream analysisi e.g. vizualisations or annotation. 
+
+#### EXPLORE - ANNOTATION
+
+Kmasker --explore --annotate --fasta query.fasta --gff kmasker_result.gff --feature KRC --dbfasta mipsREdat_9.3p_ALL.fasta
+
+For repeat studies in plant species we recommend using curated libraries:
+
+PGSB-REdat
+Link: http://pgsb.helmholtz-muenchen.de/plant/recat/
+
+TREP:
+http://botserv2.uzh.ch/kelldata/trep-db/
+
+
+#### EXPLORE - VISUALISATION
+
+
+HEXPLOT
+
+Kmasker --explore --hexplot --multi_kindex At1 Hv1
+
+This visualisation is can be used for comparitve inspection of two k-mer index structures (e.g. to study two species by comparing the correpsonding WGS data).
+
+
+TRIPLOT
+
+Kmasker --explore --triplot --multi_kindex At1 Hv1 Sc1
+
+This visualisation is comparing three k-mer index structures in a triangular plot using the R package ('ggtern' [LINK]). It provides a broader perspective which k-mers are shared with equal (centered) or different (outer regions) abundances throuout the investigated datasets (e.g. three different species).
+
+

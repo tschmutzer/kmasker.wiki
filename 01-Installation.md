@@ -12,6 +12,7 @@ This instructions will help you to install kmasker including all prerequisites.
 - [gffread](https://github.com/gpertea/gffread) 
 - GCLIB as part of gffreads install instructions
 - perl5
+- python (>3.5) including pandas & numpy
 - scons
 - tools for compiling c++ programs 
 (we will try to offer binaries for differet OS to you)

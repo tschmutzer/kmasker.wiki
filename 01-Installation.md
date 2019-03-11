@@ -57,7 +57,7 @@ cd kmasker/src
 # export CPATH=/path/to/jellyfish/jellyfish/2.2.6/include/jellyfish-2.2.6/:$CPATH
 # export LIBRARY_PATH=/path/to/jellyfish/2.2.6/lib/:$LIBRARY_PATH
 scons
-cp cmakser ../bin
+cp cmasker ../bin
 cd ..
 
 cp ../ea-utils/clipper/fastq-stats bin/
